@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philippines vs Malaysia - Travel Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .table-header th {
+            padding: 20px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .category-header td {
+            padding: 15px 20px;
+            text-align: center;
+        }
+        
+        tbody tr:nth-child(even) {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        tbody tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transition: background 0.3s ease;
+        }
+        
+        td {
+            padding: 15px 20px;
+            vertical-align: top;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            color: #495057;
+            background: rgba(108, 117, 125, 0.1);
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .star {
+            color: #ffc107;
+            font-size: 1.2em;
+        }
+        
+        .rating-text {
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .cost-highlight {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .safety-good {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        .safety-moderate {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        .conclusion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .country-summary {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .country-summary.philippines {
+            border-top: 5px solid #dc3545;
+        }
+        
+        .country-summary.malaysia {
+            border-top: 5px solid #007bff;
+        }
+        
+        .country-summary h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .pros, .cons {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .pros {
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+        }
+        
+        .cons {
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .pros ul {
+            list-style: none;
+        }
+        
+        .pros li::before {
+            content: "✅ ";
+            margin-right: 5px;
+        }
+        
+        .cons ul {
+            list-style: none;
+        }
+        
+        .cons li::before {
+            content: "❌ ";
+            margin-right: 5px;
+        }
+        
+        .final-verdict {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .verdict-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            td {
+                padding: 10px;
+            }
+            
+            .conclusion {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇵🇭 Philippines vs 🇲🇾 Malaysia</h1>
+            <p class="subtitle">Complete Travel Comparison - November 2025</p>
+        </div>
+
+        <div class="comparison-table">
+            <table>
+                <thead class="table-header">
+                    <tr>
+                        <th style="width: 25%;">Comparison Factor</th>
+                        <th style="width: 37.5%;">🇵🇭 Philippines</th>
+                        <th style="width: 37.5%;">🇲🇾 Malaysia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="category-header">
+                        <td colspan="3">💰 COST COMPARISON (10-Day Trip)</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Daily Budget (Budget Travel)</td>
+                        <td><span class="cost-highlight">$40-65/day</span><br>Total: <strong>$450-750</strong></td>
+                        <td><span class="cost-highlight">$45-75/day</span><br>Total: <strong>$500-850</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Accommodation</td>
+                        <td>• Budget: $15-25/night<br>• Mid-range: $35-60/night<br>• Luxury: $80-150/night</td>
+                        <td>• Budget: $20-30/night<br>• Mid-range: $40-70/night<br>• Luxury: $100-200/night</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Food Costs</td>
+                        <td>• Street food: $1-3<br>• Local restaurant: $5-12<br>• Tourist restaurant: $15-25</td>
+                        <td>• Street food: $2-4<br>• Local restaurant: $6-15<br>• Tourist restaurant: $18-30</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Transportation</td>
+                        <td>• Local transport: $0.5-2<br>• Island hopping: $20-40<br>• Flights (domestic): $30-80</td>
+                        <td>• Local transport: $1-3<br>• Tours: $25-50<br>• Flights (domestic): $40-100</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🏙️ TOP CITIES TO VISIT</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Must-Visit Cities</td>
+                        <td>• <strong>Manila</strong> - Capital, history<br>• <strong>Cebu</strong> - Cultural hub<br>• <strong>Puerto Princesa</strong> - Gateway to Palawan<br>• <strong>Bohol</strong> - Chocolate Hills<br>• <strong>Iloilo</strong> - Food capital</td>
+                        <td>• <strong>Kuala Lumpur</strong> - Modern capital<br>• <strong>Penang</strong> - UNESCO heritage<br>• <strong>Malacca</strong> - Historical city<br>• <strong>Kota Kinabalu</strong> - Borneo gateway<br>• <strong>Langkawi</strong> - Island paradise</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🎯 TOP ACTIVITIES & ATTRACTIONS</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Beach & Islands</td>
+                        <td>• El Nido, Palawan (world-class)<br>• Boracay (party island)<br>• Siargao (surfing capital)<br>• Bohol beaches<br>• Camiguin Island</td>
+                        <td>• Langkawi islands<br>• Perhentian Islands<br>• Sipadan diving<br>• Redang Island<br>• Tioman Island</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Cultural Experiences</td>
+                        <td>• Rice terraces (Banaue)<br>• Spanish colonial sites<br>• Indigenous tribes<br>• Jeepney culture<br>• Filipino festivals</td>
+                        <td>• Petronas Twin Towers<br>• Batu Caves<br>• Islamic architecture<br>• Multicultural heritage<br>• Traditional kampongs</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Nature & Adventure</td>
+                        <td>• Chocolate Hills, Bohol<br>• Underground river, Palawan<br>• Taal Volcano<br>• Whale shark watching<br>• Island hopping</td>
+                        <td>• Cameron Highlands<br>• Mount Kinabalu<br>• Rainforest canopy walks<br>• Orangutan sanctuaries<br>• Tea plantation tours</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Waterfalls & Hiking</td>
+                        <td>• Kawasan Falls, Cebu<br>• Sekumpul Falls<br>• Mount Pulag hiking<br>• Donsol waterfalls<br>• Siquijor adventures</td>
+                        <td>• Sekinchan waterfalls<br>• Cameron Highlands trails<br>• Taman Negara jungle<br>• Mount Kinabalu climb<br>• Gunung Mulu caves</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">⭐ OVERALL RATINGS</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Beaches Quality</td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★★</span>
+                                <span class="rating-text">9.5/10</span>
+                            </div>
+                            World-class beaches
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span class="rating-text">8.0/10</span>
+                            </div>
+                            Very good beaches
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Cultural Richness</td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span class="rating-text">8.5/10</span>
+                            </div>
+                            Unique blend cultures
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★★</span>
+                                <span class="rating-text">9.0/10</span>
+                            </div>
+                            Rich multicultural
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Infrastructure</td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★☆☆</span>
+                                <span class="rating-text">6.5/10</span>
+                            </div>
+                            Developing, variable
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span class="rating-text">8.5/10</span>
+                            </div>
+                            Well-developed
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Food Scene</td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span class="rating-text">8.0/10</span>
+                            </div>
+                            Unique flavors
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★★</span>
+                                <span class="rating-text">9.5/10</span>
+                            </div>
+                            World-renowned
+                        </td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🛡️ SAFETY & SECURITY</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Overall Safety Rating</td>
+                        <td>
+                            <span class="safety-moderate">MODERATE</span><br>
+                            Generally safe in tourist areas
+                        </td>
+                        <td>
+                            <span class="safety-good">VERY SAFE</span><br>
+                            Excellent safety record
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Tourist Area Safety</td>
+                        <td>• Boracay, El Nido: Very safe<br>• Manila: Use caution<br>• Mindanao: Avoid certain areas<br>• Petty crime in cities</td>
+                        <td>• KL, Penang: Very safe<br>• Langkawi: Excellent<br>• Throughout: Generally safe<br>• Low crime rates</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Travel Advisories</td>
+                        <td>Exercise caution (some regions to avoid)</td>
+                        <td>Normal precautions (green level)</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🌤️ NOVEMBER WEATHER CONDITIONS</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Weather Rating</td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★★</span>
+                                <span class="rating-text">9.0/10</span>
+                            </div>
+                            Dry season begins
+                        </td>
+                        <td>
+                            <div class="rating">
+                                <span class="star">★★★★☆</span>
+                                <span class="rating-text">8.0/10</span>
+                            </div>
+                            Transitional period
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Swimming & Activities</td>
+                        <td>Perfect for all water activities</td>
+                        <td>Good conditions, some rain</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="conclusion">
+            <div class="country-summary philippines">
+                <h3>🇵🇭 PHILIPPINES SUMMARY</h3>
+                <p><strong>Best for:</strong> Beach lovers, adventure seekers, budget travelers, unique cultural experiences</p>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ PROS</h4>
+                        <ul>
+                            <li>World's best beaches (El Nido, Boracay)</li>
+                            <li>Significantly cheaper overall</li>
+                            <li>English widely spoken</li>
+                            <li>Incredible island hopping</li>
+                            <li>Unique Filipino culture</li>
+                            <li>Excellent November weather</li>
+                            <li>7,000+ islands to explore</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ CONS</h4>
+                        <ul>
+                            <li>Infrastructure challenges</li>
+                            <li>Some safety concerns (certain areas)</li>
+                            <li>Traffic congestion in cities</li>
+                            <li>Less organized tourism</li>
+                            <li>Ferry schedules unreliable</li>
+                            <li>Language barriers outside English</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="country-summary malaysia">
+                <h3>🇲🇾 MALAYSIA SUMMARY</h3>
+                <p><strong>Best for:</strong> First-time Asia travelers, cultural enthusiasts, food lovers, safer travel experience</p>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ PROS</h4>
+                        <ul>
+                            <li>Excellent safety record</li>
+                            <li>Outstanding infrastructure</li>
+                            <li>World-class food scene</li>
+                            <li>Rich multicultural heritage</li>
+                            <li>Well-organized tourism</li>
+                            <li>Easy transportation</li>
+                            <li>Modern amenities</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>❌ CONS</h4>
+                        <ul>
+                            <li>More expensive than Philippines</li>
+                            <li>Beaches not as spectacular</li>
+                            <li>More commercialized</li>
+                            <li>Less adventure opportunities</li>
+                            <li>Conservative culture (some restrictions)</li>
+                            <li>November weather variable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-verdict">
+            <h2>🎯 FINAL RECOMMENDATION</h2>
+            
+            <div class="verdict-badge">
+                🏆 PHILIPPINES WINS for Budget + Adventure Seekers
+            </div>
+            
+            <p><strong>Choose PHILIPPINES if you want:</strong> Amazing beaches, budget-friendly travel, adventure activities, and don't mind basic infrastructure</p>
+            
+            <div class="verdict-badge">
+                🛡️ MALAYSIA WINS for Comfort + Safety Seekers
+            </div>
+            
+            <p><strong>Choose MALAYSIA if you want:</strong> Safer travel, better infrastructure, amazing food, cultural diversity, and don't mind paying more</p>
+            
+            <div style="margin-top: 20px; padding: 20px; background: rgba(255, 193, 7, 0.1); border-radius: 10px;">
+                <strong>🎯 MY PROFESSIONAL ADVICE:</strong> For your first Southeast Asia trip, <strong>PHILIPPINES</strong> offers better value and more unique experiences. For repeat travelers wanting comfort and safety, <strong>MALAYSIA</strong> is excellent.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive table effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tbody tr:not(.category-header)');
+            
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.transition = 'transform 0.2s ease';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add click effects to country summaries
+            const summaries = document.querySelectorAll('.country-summary');
+            summaries.forEach(summary => {
+                summary.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.transition = 'transform 0.3s ease';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
